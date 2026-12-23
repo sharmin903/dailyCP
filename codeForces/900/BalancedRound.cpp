@@ -1,27 +1,29 @@
-#include<bits/stdc++.h>
+#include <bits/stdc++.h>
 using namespace std;
-int main(){
+int main()
+{
     int t;
-    cin>>t;
-    while(t--){
-        long long n,k;
-        cin>>n>>k;
-        vector<long long>a(n);
-        for(int i=0; i<n;i++)cin>>a[i];
-        sort(a.begin(),a.end());
+    cin >> t;
+    while (t--)
+    {
+        long long n, k;
+        cin >> n >> k;
+        long long x[n];
+        for (int i = 0; i < n; i++)
+            cin >> x[i];
 
-        long long count=1;
-        long long max_length=1;
-        for(int i=1; i<n;i++){
-            if(a[i]-a[i-1]<=k){
+        sort(x, x + n);
+        long long count = 1;
+        long long largest_length = 1;
+        for (int i = 1; i < n; i++)
+        {
+            if (x[i] - x[i - 1] <= k)
                 count++;
-            }
-            else{
-                count=1;
-            }
-            max_length=max(max_length,count);
+            else
+                count = 1;
+            largest_length = max(largest_length, count);
         }
-        cout<<n-max_length<<endl;
+        cout << n - largest_length << endl;
     }
     return 0;
 }
