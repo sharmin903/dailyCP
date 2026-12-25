@@ -4,33 +4,32 @@ int main(){
     int t;
     cin>>t;
     while(t--){
-    int n;
-    cin>>n;
-    vector<long long>a(n);
-    for(long long i=0;i<n;i++){
-        cin>>a[i];
-    }
-    map<long long, long long>mp;
-    for(long long i=0; i<n;i++){
-        mp[a[i]]++;
-    }
-    long long current_higest_rep=0;
-    for(auto i:mp){
-        current_higest_rep=max(current_higest_rep,i.second);
-    }
-    long long operation=0;
-    while(current_higest_rep<=n){
-        operation++;
-        if(current_higest_rep*2<=n){
-            operation+=current_higest_rep;
-            current_higest_rep*=2;
+        long long n;
+        cin>>n;
+        vector<long long>a(n);
+        for(long long i=0; i<n;i++){
+            cin>>a[i];
         }
-        else{
-            operation+=n-current_higest_rep;
-            current_higest_rep=n;
+        map<long long, long long>mp;
+        for(long long i=0;i<n;i++){
+            mp[a[i]]++;
         }
+        long long higest_current_frequency=0;
+        for(auto i:mp){
+            higest_current_frequency=max(higest_current_frequency,i.second);
+        }
+        long long operation=0;
+        while(higest_current_frequency<n){
+            operation++;
+            if(higest_current_frequency*2<=n){
+                operation+=higest_current_frequency;
+                higest_current_frequency*=2;
+            }
+            else{
+                operation+=n-higest_current_frequency;
+                higest_current_frequency=n;
+            }
+        }
+        cout<<operation<<endl;
     }
-cout<<operation<<endl;
-}
-
 }
